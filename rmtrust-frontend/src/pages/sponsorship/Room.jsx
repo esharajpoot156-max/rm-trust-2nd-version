@@ -1,6 +1,4 @@
 // src/pages/sponsorship/Room.jsx
-// Room page: hero, "furnish a room" checklist + live room blueprint, total and whole-room button.
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -14,8 +12,6 @@ import {
   FaShower,
 } from "react-icons/fa6";
 
-// Items that furnish one patient room.
-// TODO: replace the items and prices (Rs) with the trust's real room costs.
 const items = [
   { id: "bed", icon: <FaBed />, name: "Bed and mattress", text: "A clean, comfortable bed for every patient.", price: 45000 },
   { id: "oxygen", icon: <FaLungs />, name: "Oxygen supply", text: "Oxygen outlet and equipment at the bedside.", price: 60000 },
@@ -26,9 +22,8 @@ const items = [
 ];
 
 export default function Room() {
-  const [selected, setSelected] = useState([]); // ids of the items chosen, e.g. ["bed", "light"]
+  const [selected, setSelected] = useState([]);
 
-  // Add or remove one item
   const toggle = (id) => {
     setSelected((list) =>
       list.includes(id) ? list.filter((x) => x !== id) : [...list, id]
@@ -36,20 +31,16 @@ export default function Room() {
   };
 
   const allSelected = selected.length === items.length;
-
-  // Select every item, or clear everything if all are already selected
   const toggleAll = () => {
     setSelected(allSelected ? [] : items.map((i) => i.id));
   };
 
-  // Total price of the chosen items
   const total = items
     .filter((i) => selected.includes(i.id))
     .reduce((sum, i) => sum + i.price, 0);
 
   return (
     <>
-      {/* ===== Hero ===== */}
       <header className="page-hero">
         <div className="page-hero-inner">
           <span className="eyebrow">Sponsorship / Room</span>
@@ -61,10 +52,8 @@ export default function Room() {
         </div>
       </header>
 
-      {/* ===== Checklist + blueprint ===== */}
       <section className="block">
         <div className="block-wrap room-grid">
-          {/* Left: the checklist */}
           <div>
             <span className="eyebrow">Build the room</span>
             <h2 className="block-title">Tick what you want to give.</h2>
@@ -93,11 +82,9 @@ export default function Room() {
             </div>
           </div>
 
-          {/* Right: live blueprint + total (stays in view while scrolling) */}
           <aside className="room-plan">
             <span className="room-plan-title">Room blueprint</span>
 
-            {/* Each tile lights up when its item is selected */}
             <div className="blueprint">
               {items.map((item) => (
                 <button
@@ -112,7 +99,6 @@ export default function Room() {
               ))}
             </div>
 
-            {/* Progress */}
             <div className="room-progress" aria-hidden="true">
               <span style={{ width: `${(selected.length / items.length) * 100}%` }} />
             </div>
@@ -129,7 +115,6 @@ export default function Room() {
               {allSelected ? "Clear the room" : "Sponsor the whole room"}
             </button>
 
-            {/* Disabled-looking until something is chosen */}
             <Link
               to="/bank-details"
               className={`btn btn-coral ${selected.length === 0 ? "disabled" : ""}`}
@@ -142,7 +127,6 @@ export default function Room() {
         </div>
       </section>
 
-      {/* ===== Other sponsorship pages ===== */}
       <section className="block related-block">
         <div className="block-wrap">
           <span className="eyebrow">More ways to sponsor</span>

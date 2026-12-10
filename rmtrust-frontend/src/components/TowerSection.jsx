@@ -7,12 +7,11 @@ import { Link } from "react-router-dom";
 import { FaArrowRight, FaClock, FaHandHoldingHeart, FaPlay } from "react-icons/fa6";
 
 export default function TowerSection() {
-  const [failed, setFailed] = useState(false); // true if the video file could not load
+  const [failed, setFailed] = useState(false);
 
   return (
     <section className="tower-home" id="surgical-tower">
       <div className="tower-home-inner">
-        {/* Left: text */}
         <div className="tower-home-text">
           <span className="eyebrow">Surgical Tower</span>
           <h2>Our new building is rising.</h2>
@@ -22,7 +21,6 @@ export default function TowerSection() {
             and be part of it.
           </p>
 
-          {/* Badges */}
           <div className="tower-badges">
             <span>
               <FaHandHoldingHeart /> Free treatment
@@ -42,7 +40,6 @@ export default function TowerSection() {
           </div>
         </div>
 
-        {/* Right: video (about 34 seconds) with play, progress, volume and full screen */}
         <div className="video-frame">
           {failed ? (
             <div className="cinema-missing">
@@ -53,7 +50,7 @@ export default function TowerSection() {
             <video
               controls
               preload="metadata"
-              poster="/img/tower-poster.jpg"
+              poster="/assets/aistudio/banner3_d2d5a7a0.jpg"
               onError={() => setFailed(true)}
             >
               <source src="/video/surgical-tower.mp4" type="video/mp4" />

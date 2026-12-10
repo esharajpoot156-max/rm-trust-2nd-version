@@ -1,6 +1,4 @@
 // src/pages/welfare/Disaster.jsx
-// Disaster page: hazard hero, response phases (tabs), relief pack grid, emergency strip.
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -16,10 +14,8 @@ import {
 } from "react-icons/fa6";
 import { contactInfo } from "../../data/navData";
 
-// TODO: confirm the real cost of one relief pack with the client
-const PACK_COST = 5000; // Rs per pack
+const PACK_COST = 5000;
 
-// How the response unfolds. TODO: replace with the trust's real response process.
 const phases = [
   {
     time: "First 24 hours",
@@ -38,7 +34,6 @@ const phases = [
   },
 ];
 
-// What goes into a relief pack. TODO: replace with the real contents.
 const kit = [
   { icon: <FaBowlFood />, name: "Food" },
   { icon: <FaGlassWater />, name: "Clean water" },
@@ -49,11 +44,10 @@ const kit = [
 ];
 
 export default function Disaster() {
-  const [phase, setPhase] = useState(0); // index of the selected response phase
+  const [phase, setPhase] = useState(0);
 
   return (
     <>
-      {/* ===== Hero with a hazard-stripe bar on top ===== */}
       <header className="disaster-hero">
         <div className="hazard-bar" aria-hidden="true" />
 
@@ -78,13 +72,11 @@ export default function Disaster() {
         </div>
       </header>
 
-      {/* ===== Response phases (tabs) ===== */}
       <section className="block">
         <div className="block-wrap">
           <span className="eyebrow">How we respond</span>
           <h2 className="block-title">Help in three stages.</h2>
 
-          {/* Tabs */}
           <div className="phase-tabs" role="tablist" aria-label="Response phases">
             {phases.map((p, i) => (
               <button
@@ -100,7 +92,6 @@ export default function Disaster() {
             ))}
           </div>
 
-          {/* Selected phase (key replays the fade-in on every change) */}
           <div className="phase-detail" key={phase}>
             <h3>{phases[phase].title}</h3>
             <p>{phases[phase].text}</p>
@@ -108,7 +99,6 @@ export default function Disaster() {
         </div>
       </section>
 
-      {/* ===== Relief pack ===== */}
       <section className="kit-dark">
         <div className="block-wrap">
           <span className="eyebrow">The relief pack</span>
@@ -123,7 +113,6 @@ export default function Disaster() {
             ))}
           </div>
 
-          {/* Price bar */}
           <div className="kit-bar">
             <p>
               One relief pack costs <strong>Rs {PACK_COST.toLocaleString("en-US")}</strong>
@@ -135,7 +124,6 @@ export default function Disaster() {
         </div>
       </section>
 
-      {/* ===== Emergency contact strip ===== */}
       <section className="alert-strip">
         <div className="alert-strip-inner">
           <h2>Need help, or want to help on the ground?</h2>
@@ -150,7 +138,6 @@ export default function Disaster() {
         </div>
       </section>
 
-      {/* ===== Other welfare projects ===== */}
       <section className="block related-block">
         <div className="block-wrap">
           <span className="eyebrow">More welfare projects</span>

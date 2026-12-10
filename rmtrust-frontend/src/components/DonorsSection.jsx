@@ -1,27 +1,28 @@
 // src/components/DonorsSection.jsx
-// Our Donors: two scrolling logo strips (opposite directions, pause on hover + a pause button).
+// Our Donors: two scrolling logo strips (opposite directions, pause on hover).
 // Used on the Home page (with a heading) and on the /donors page (heading is in that page's hero).
 
 import { useState } from "react";
 
-// Donor / partner list (names from the requirements doc). EDIT THIS LIST to add or remove partners.
-// "logo" = file name inside public/img/donors/ (leave "" to show the name as text).
 export const donors = [
-  { name: "Fast Cables", logo: "" },
-  { name: "Bank Alfalah", logo: "" },
-  { name: "MCB Islamic Bank", logo: "" },
-  { name: "Aga Khan University", logo: "" },
-  { name: "Shakarganj Foods", logo: "" },
-  { name: "ATCO", logo: "" },
-  { name: "Confiz", logo: "" },
-  { name: "Bard Foundation", logo: "" },
-  { name: "UMT", logo: "" },
-  { name: "Don Valley", logo: "" },
-  { name: "Starlet", logo: "" },
+  { name: "Bank Alfalah", abbr: "BA", color: "#dc2127", logo: "" },
+  { name: "MCB Islamic Bank", abbr: "MI", color: "#0b8a3e", logo: "" },
+  { name: "Aga Khan University", abbr: "AK", color: "#0a5ca8", logo: "" },
+  { name: "Shakarganj Food Products", abbr: "SG", color: "#b8121f", logo: "" },
+  { name: "Nimir", abbr: "NI", color: "#0b6696", logo: "" },
+  { name: "United Charter", abbr: "UC", color: "#e55b13", logo: "" },
+  { name: "Fast Cables", abbr: "FC", color: "#0b7a35", logo: "" },
+  { name: "ATCO", abbr: "AT", color: "#0a66c2", logo: "" },
+  { name: "Confiz", abbr: "CZ", color: "#6e249b", logo: "" },
+  { name: "Bard Foundation", abbr: "BF", color: "#0b846d", logo: "" },
+  { name: "UMT", abbr: "UM", color: "#7d1d1d", logo: "" },
+  { name: "Don Valley", abbr: "DV", color: "#1b386b", logo: "" },
+  { name: "Starlet", abbr: "ST", color: "#d10a5e", logo: "" },
 ];
 
-// One partner mark: the logo image, or the name as text if there is no logo
-// (or the image file could not be loaded).
+const rowOne = donors.slice(0, 7);
+const rowTwo = donors.slice(7);
+
 function DonorMark({ donor }) {
   const [failed, setFailed] = useState(false);
 
@@ -35,17 +36,22 @@ function DonorMark({ donor }) {
       />
     );
   }
-  return <span className="mark-text">{donor.name}</span>;
+  return (
+    <>
+      <span className="donor-badge" style={{ background: donor.color }}>
+        {donor.abbr}
+      </span>
+      <span className="mark-text" style={{ color: donor.color }}>
+        {donor.name}
+      </span>
+    </>
+  );
 }
 
-// One scrolling strip. The list is shown twice so the loop looks endless.
-// The second copy is hidden from screen readers so names are not read twice.
-function MarqueeRow({ list, reverse, paused }) {
+function MarqueeRow({ list, reverse }) {
   return (
     <div className="marquee">
-      <div
-        className={`marquee-track ${reverse ? "reverse" : ""} ${paused ? "paused" : ""}`}
-      >
+      <div className={`marquee-track ${reverse ? "reverse" : ""}`}>
         {[0, 1].map((copy) => (
           <ul key={copy} className="marquee-set" aria-hidden={copy === 1}>
             {list.map((d) => (
@@ -61,36 +67,19 @@ function MarqueeRow({ list, reverse, paused }) {
 }
 
 export default function DonorsSection({ withHeading = true }) {
-  const [paused, setPaused] = useState(false); // true when the visitor pressed Pause
-
-  // Second strip shows the list in reverse order
-  const reversed = [...donors].reverse();
-
   return (
     <section className="marquee-dark" id="donors">
-      {/* Heading (Home page only) */}
       {withHeading && (
         <div className="marquee-title">
-          <h2>Our Donors</h2>
+          <h2>
+            Our <span>Donors</span>
+          </h2>
           <p>Trusted partners standing with us to give patients free treatment.</p>
         </div>
       )}
 
-      <div className="marquee-head">
-        <span className="eyebrow">Standing with us</span>
-
-        {/* Pause / play (helps visitors who find moving text hard to read) */}
-        <button
-          className="marquee-toggle"
-          onClick={() => setPaused((p) => !p)}
-          aria-pressed={paused}
-        >
-          {paused ? "Play" : "Pause"}
-        </button>
-      </div>
-
-      <MarqueeRow list={donors} paused={paused} />
-      <MarqueeRow list={reversed} reverse paused={paused} />
+      <MarqueeRow list={rowOne} />
+      <MarqueeRow list={rowTwo} reverse />
     </section>
   );
 }

@@ -18,9 +18,6 @@ import {
   FaBowlFood,
 } from "react-icons/fa6";
 
-// Program data. color = top of the gradient, color2 = bottom (darker).
-// image = optional photo inside public/img/programs/ (leave "" for gradient only).
-// TODO: replace the descriptions with the trust's real text.
 const programs = [
   { id: "thalassemia", title: "Thalassemia", icon: <FaDroplet />, color: "#e0485c", color2: "#a8182f", image: "/img/programs/thalassemia.jpg", text: "Free transfusions and care so every child can grow up healthy." },
   { id: "hemophilia", title: "Hemophilia", icon: <FaBandage />, color: "#a24bb8", color2: "#5a1d78", image: "/img/programs/hemophilia.jpg", text: "Clotting factor support and care for patients who bleed easily." },
@@ -35,21 +32,19 @@ const programs = [
 ];
 
 export default function ProgramsSection() {
-  const [active, setActive] = useState(0); // index of the open card (first one by default)
-  const timer = useRef(null);              // small delay so the cards don't flicker while resizing
+  const [active, setActive] = useState(0);
+  const timer = useRef(null);
 
-  // Open a card after a short pause (used by hover)
   const openSoon = (i) => {
+    if (typeof window !== "undefined" && !window.matchMedia("(hover: hover)").matches) return;
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setActive(i), 90);
   };
 
-  // Cancel a pending open when the cursor leaves
   const cancel = () => clearTimeout(timer.current);
 
   return (
     <section className="programs" id="programs">
-      {/* Heading */}
       <div className="section-head">
         <h2>Our Specialized Programs</h2>
         <p>
@@ -58,13 +53,12 @@ export default function ProgramsSection() {
         </p>
       </div>
 
-      {/* Cards */}
       <div className="program-list">
         {programs.map((p, i) => (
           <article
             key={p.id}
             className={`program-card ${active === i ? "active" : ""}`}
-            style={{ "--c1": p.color, "--c2": p.color2 }}  // each card's own gradient
+            style={{ "--c1": p.color, "--c2": p.color2 }}
             tabIndex={0}
             aria-label={p.title}
             onMouseEnter={() => openSoon(i)}
@@ -72,19 +66,18 @@ export default function ProgramsSection() {
             onFocus={() => setActive(i)}
             onClick={() => setActive(i)}
           >
-            {/* Optional photo under the colour */}
             {p.image && (
-              <div className="program-photo" style={{ backgroundImage: `url(${p.image})` }} />
+              <div
+                className="program-photo"
+                style={{ backgroundImage: `url(${p.image})` }}
+              />
             )}
 
-            {/* Curved line decoration */}
             <span className="program-swoosh" />
 
-            {/* Closed state: icon circle at the top + vertical title at the bottom */}
             <span className="program-chip">{p.icon}</span>
             <span className="program-vert">{p.title}</span>
 
-            {/* Open state: big ring icon, title, text, button */}
             <div className="program-open">
               <span className="program-ring">{p.icon}</span>
               <div className="program-copy">

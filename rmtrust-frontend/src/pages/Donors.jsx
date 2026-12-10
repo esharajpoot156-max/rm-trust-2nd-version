@@ -7,12 +7,10 @@ import { FaArrowRight } from "react-icons/fa6";
 import DonorsSection, { donors } from "../components/DonorsSection";
 
 export default function Donors() {
-  // Directory is alphabetical
   const sorted = [...donors].sort((a, b) => a.name.localeCompare(b.name));
 
   return (
     <>
-      {/* ===== Hero ===== */}
       <header className="page-hero">
         <div className="page-hero-inner">
           <span className="eyebrow">Our Donors</span>
@@ -23,10 +21,8 @@ export default function Donors() {
         </div>
       </header>
 
-      {/* ===== Scrolling strips (heading is already in the hero above) ===== */}
       <DonorsSection withHeading={false} />
 
-      {/* ===== Directory ===== */}
       <section className="block">
         <div className="block-wrap">
           <span className="eyebrow">Our partners</span>
@@ -45,7 +41,6 @@ export default function Donors() {
         </div>
       </section>
 
-      {/* ===== Become a partner ===== */}
       <section className="cta-band">
         <div className="cta-inner">
           <h2>Want your organisation to stand with us?</h2>

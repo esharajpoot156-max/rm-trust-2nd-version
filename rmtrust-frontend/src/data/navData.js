@@ -3,7 +3,6 @@
 // Navbar, footer and App routes will all use this file.
 
 export const navLinks = [
-  // Simple link (no dropdown)
   { label: "Home", path: "/" },
 
   {
@@ -69,7 +68,6 @@ export const navLinks = [
   { label: "Contact", path: "/contact" },
 ];
 
-// Top bar contact info (from the requirements doc)
 export const contactInfo = {
   phone: "042 37412239",
   phoneLink: "tel:+924237412239",
@@ -77,7 +75,6 @@ export const contactInfo = {
   address: "239, H Block Gulshan-e-Ravi, Lahore",
 };
 
-// Social media links (replace "#" with the real URLs later)
 export const socialLinks = [
   { name: "Facebook", url: "#" },
   { name: "Instagram", url: "#" },

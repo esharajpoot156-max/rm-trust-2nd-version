@@ -1,6 +1,6 @@
 // src/components/Navbar.jsx
-// Sticky header: logo, menu with click-to-open dropdowns, Donate Now button,
-// and a hamburger menu on mobile.
+// Sticky header: logo (with clean institutional lockup fallback), menu with click-to-open dropdowns,
+// Donate Now button, and a hamburger menu on mobile.
 
 import { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
@@ -10,6 +10,7 @@ import { navLinks } from "../data/navData";
 export default function Navbar() {
   const [openMenu, setOpenMenu] = useState(null); // label of the open dropdown
   const [mobileOpen, setMobileOpen] = useState(false); // hamburger menu state
+  const [logoError, setLogoError] = useState(false); // fallback if /img/logo.png is missing
   const navRef = useRef(null);
   const location = useLocation();
 
@@ -48,13 +49,27 @@ export default function Navbar() {
           className="logo"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
-          <img src="/img/logo.png" alt="Riaz Mansoor Trust" />
+          {logoError ? (
+            <span className="brand-lockup">
+              <span className="brand-mark">RM</span>
+              <span className="brand-name">
+                Riaz Mansoor <span>Trust</span>
+              </span>
+            </span>
+          ) : (
+            <img
+              src="/img/logo.png"
+              alt="Riaz Mansoor Trust"
+              onError={() => setLogoError(true)}
+            />
+          )}
         </Link>
 
         {/* Hamburger button (visible on mobile only) */}
         <button
           className="hamburger"
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
           onClick={() => setMobileOpen(!mobileOpen)}
         >
           {mobileOpen ? <FaXmark /> : <FaBars />}

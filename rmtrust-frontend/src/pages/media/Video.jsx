@@ -1,33 +1,29 @@
 // src/pages/media/Video.jsx
-// Video page: hero, cinema player with playlist (click to switch, autoplay next).
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowRight, FaPlay, FaImages } from "react-icons/fa6";
 
-// Playlist. "src" = file inside public/video/, "poster" (optional) = image inside public/img/.
-// TODO: replace with the trust's real videos, titles and descriptions.
 const videos = [
   {
     id: "tower",
     title: "The Surgical Tower: our new building is rising",
     text: "A look at the new multi-storey building where more patients will receive surgery and specialised care, free of cost.",
     src: "/video/surgical-tower.mp4",
-    poster: "/img/tower-poster.jpg",
+    poster: "/assets/aistudio/banner3_d2d5a7a0.jpg",
   },
   {
     id: "thal",
     title: "Inside the Thalassemia Care Centre",
     text: "How children with thalassemia receive free, safe transfusions and care.",
     src: "/video/thalassemia-care.mp4",
-    poster: "",
+    poster: "/assets/aistudio/banner2_37f2b31c.jpg",
   },
   {
     id: "zakat",
     title: "Zakat se Zindagi",
     text: "How your Zakat keeps patients alive and families together.",
     src: "/video/zakat-se-zindagi.mp4",
-    poster: "",
+    poster: "/assets/aistudio/banner1_581ccfec.jpg",
   },
   {
     id: "food",
@@ -38,7 +34,6 @@ const videos = [
   },
 ];
 
-// Turn seconds into m:ss (e.g. 34 -> 0:34)
 const formatTime = (seconds) => {
   const m = Math.floor(seconds / 60);
   const s = Math.floor(seconds % 60);
@@ -46,30 +41,27 @@ const formatTime = (seconds) => {
 };
 
 export default function Video() {
-  const [index, setIndex] = useState(0);          // index of the video being shown
-  const [autoNext, setAutoNext] = useState(true); // play the next video when one ends
-  const [autoStart, setAutoStart] = useState(false); // true after the visitor picks / auto-advances
-  const [duration, setDuration] = useState(0);    // length of the current video (seconds)
-  const [failed, setFailed] = useState(false);    // true if the video file could not load
+  const [index, setIndex] = useState(0);
+  const [autoNext, setAutoNext] = useState(true);
+  const [autoStart, setAutoStart] = useState(false);
+  const [duration, setDuration] = useState(0);
+  const [failed, setFailed] = useState(false);
 
   const current = videos[index];
 
-  // Switch to another video
   const choose = (i) => {
     setIndex(i);
-    setAutoStart(true); // start playing right away
+    setAutoStart(true);
     setDuration(0);
     setFailed(false);
   };
 
-  // When a video ends: go to the next one (if autoplay-next is on and there is one)
   const handleEnded = () => {
     if (autoNext && index < videos.length - 1) choose(index + 1);
   };
 
   return (
     <>
-      {/* ===== Hero ===== */}
       <header className="page-hero">
         <div className="page-hero-inner">
           <span className="eyebrow">Media / Video</span>
@@ -81,10 +73,8 @@ export default function Video() {
         </div>
       </header>
 
-      {/* ===== Cinema: player + playlist ===== */}
       <section className="cinema">
         <div className="cinema-grid">
-          {/* Left: player + details */}
           <div>
             <div className="cinema-screen">
               {failed ? (
@@ -93,7 +83,6 @@ export default function Video() {
                   <p>This video is not available yet.</p>
                 </div>
               ) : (
-                // key makes the player reload whenever the video changes
                 <video
                   key={current.id}
                   controls
@@ -120,12 +109,10 @@ export default function Video() {
             </div>
           </div>
 
-          {/* Right: playlist */}
           <aside className="playlist">
             <div className="playlist-head">
               <h3>Playlist</h3>
 
-              {/* Autoplay-next switch */}
               <label className="switch">
                 <input
                   type="checkbox"
@@ -156,7 +143,6 @@ export default function Video() {
         </div>
       </section>
 
-      {/* ===== Links ===== */}
       <section className="cta-band">
         <div className="cta-inner">
           <h2>Be part of the next story.</h2>

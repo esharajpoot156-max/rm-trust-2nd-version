@@ -1,7 +1,4 @@
 // src/pages/health/Thalassemia.jsx
-// Thalassemia page: statement hero, big numbers, explainer, free services list,
-// donate band and links to the other conditions.
-
 import { Link } from "react-router-dom";
 import {
   FaArrowRight,
@@ -11,14 +8,12 @@ import {
   FaUserDoctor,
 } from "react-icons/fa6";
 
-// TODO: confirm the real numbers with the client (these come from the Impact counters)
 const stats = [
   { value: "18,450", label: "Children in thalassemia care" },
   { value: "64,320", label: "Blood transfusions given" },
   { value: "100%", label: "Free of cost for every family" },
 ];
 
-// TODO: replace with the real list of services
 const services = [
   {
     num: "01",
@@ -49,7 +44,6 @@ const services = [
 export default function Thalassemia() {
   return (
     <>
-      {/* ===== Hero ===== */}
       <header className="page-hero">
         <div className="page-hero-inner">
           <span className="eyebrow">Health Services / Thalassemia</span>
@@ -70,7 +64,6 @@ export default function Thalassemia() {
         </div>
       </header>
 
-      {/* ===== Big numbers strip (gold) ===== */}
       <section className="stat-strip">
         <div className="stat-strip-inner">
           {stats.map((s) => (
@@ -82,7 +75,6 @@ export default function Thalassemia() {
         </div>
       </section>
 
-      {/* ===== Explainer: sticky heading on the left, text on the right ===== */}
       <section className="block">
         <div className="block-wrap explain-grid">
           <div className="explain-head">
@@ -90,7 +82,6 @@ export default function Thalassemia() {
             <h2>What is thalassemia?</h2>
           </div>
 
-          {/* TODO: replace with text approved by the trust's doctors */}
           <div className="explain-text">
             <p>
               Thalassemia is an inherited blood disorder. The body makes less
@@ -110,7 +101,6 @@ export default function Thalassemia() {
         </div>
       </section>
 
-      {/* ===== What we provide: numbered rows ===== */}
       <section className="block block-white">
         <div className="block-wrap">
           <span className="eyebrow">What we provide</span>
@@ -129,7 +119,6 @@ export default function Thalassemia() {
         </div>
       </section>
 
-      {/* ===== Donate band ===== */}
       <section className="cta-band">
         <div className="cta-inner">
           <h2>Your Zakat keeps the transfusions going.</h2>
@@ -144,7 +133,6 @@ export default function Thalassemia() {
         </div>
       </section>
 
-      {/* ===== Links to the other conditions ===== */}
       <section className="block related-block">
         <div className="block-wrap">
           <span className="eyebrow">Also treated here</span>

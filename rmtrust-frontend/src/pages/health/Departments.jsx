@@ -1,6 +1,4 @@
 // src/pages/health/Departments.jsx
-// Departments page: hero, filter chips (category) and a grid of department cards.
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -20,11 +18,8 @@ import {
 } from "react-icons/fa6";
 import { contactInfo } from "../../data/navData";
 
-// Category filters shown as chips
 const categories = ["All", "Blood care", "Specialist clinics", "Diagnostics", "Surgery & critical care"];
 
-// All departments. "to" = page it links to (null = no separate page yet).
-// TODO: confirm the department list and replace the descriptions with real text.
 const departments = [
   {
     name: "Thalassemia",
@@ -106,9 +101,8 @@ const departments = [
 ];
 
 export default function Departments() {
-  const [filter, setFilter] = useState("All"); // selected category chip
+  const [filter, setFilter] = useState("All");
 
-  // Show only the departments of the selected category
   const visible =
     filter === "All"
       ? departments
@@ -116,7 +110,6 @@ export default function Departments() {
 
   return (
     <>
-      {/* ===== Hero ===== */}
       <header className="page-hero">
         <div className="page-hero-inner">
           <span className="eyebrow">Health Services / Departments</span>
@@ -128,10 +121,8 @@ export default function Departments() {
         </div>
       </header>
 
-      {/* ===== Filter chips + department grid ===== */}
       <section className="block">
         <div className="block-wrap">
-          {/* Chips */}
           <div className="dept-filters" role="tablist" aria-label="Department categories">
             {categories.map((c) => (
               <button
@@ -146,16 +137,13 @@ export default function Departments() {
             ))}
           </div>
 
-          {/* Result count */}
           <p className="dept-count">
             Showing <strong>{visible.length}</strong> department
             {visible.length === 1 ? "" : "s"}
           </p>
 
-          {/* Cards (key={filter} replays the fade-in animation on every change) */}
           <div className="dept-grid" key={filter}>
             {visible.map((d, i) => {
-              // Same content for linked and non-linked cards
               const content = (
                 <>
                   <span className="dept-num">{String(i + 1).padStart(2, "0")}</span>
@@ -181,7 +169,6 @@ export default function Departments() {
         </div>
       </section>
 
-      {/* ===== Contact band ===== */}
       <section className="dept-contact">
         <div className="dept-contact-inner">
           <h2>Not sure which department you need?</h2>

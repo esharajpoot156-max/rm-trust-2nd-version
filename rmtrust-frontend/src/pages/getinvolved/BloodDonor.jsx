@@ -1,12 +1,8 @@
 // src/pages/getinvolved/BloodDonor.jsx
-// Be a Blood Donor page: hero, eligibility self-check, blood group compatibility,
-// and a registration form (validation + simple spam trap).
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowRight, FaCheck, FaDroplet } from "react-icons/fa6";
 
-// General eligibility checks. TODO: have the trust's doctors approve these rules.
 const checks = [
   "I am between 18 and 60 years old",
   "I weigh at least 50 kg",
@@ -15,7 +11,6 @@ const checks = [
   "I am not pregnant or breastfeeding, and have no fever or infection",
 ];
 
-// Blood groups and who each group can donate to
 const compatibility = {
   "O-": ["All blood groups"],
   "O+": ["O+", "A+", "B+", "AB+"],
@@ -28,35 +23,30 @@ const compatibility = {
 };
 const groups = Object.keys(compatibility);
 
-// Empty form values
 const emptyForm = { name: "", phone: "", city: "", lastDonation: "", agree: false, website: "" };
 
 export default function BloodDonor() {
-  const [checked, setChecked] = useState([]);     // indexes of the ticked eligibility checks
-  const [group, setGroup] = useState("");         // selected blood group
-  const [form, setForm] = useState(emptyForm);    // form values
-  const [errors, setErrors] = useState({});       // validation errors by field
-  const [sent, setSent] = useState(false);        // true after a successful submit
+  const [checked, setChecked] = useState([]);
+  const [group, setGroup] = useState("");
+  const [form, setForm] = useState(emptyForm);
+  const [errors, setErrors] = useState({});
+  const [sent, setSent] = useState(false);
 
-  // Tick / untick an eligibility check
   const toggleCheck = (i) => {
     setChecked((list) => (list.includes(i) ? list.filter((x) => x !== i) : [...list, i]));
   };
   const eligible = checked.length === checks.length;
 
-  // Update one form field
   const setField = (field, value) => {
     setForm((f) => ({ ...f, [field]: value }));
-    setErrors((e) => ({ ...e, [field]: "" })); // clear that field's error
+    setErrors((e) => ({ ...e, [field]: "" }));
     setSent(false);
   };
 
-  // Validate the form; returns an object of errors (empty = valid)
   const validate = () => {
     const e = {};
     if (!form.name.trim()) e.name = "Please enter your name.";
 
-    // Accept Pakistani mobile numbers like 0300 1234567 or +92 300 1234567
     const phone = form.phone.replace(/[\s-]/g, "");
     if (!/^(\+92|0)?3\d{9}$/.test(phone)) e.phone = "Please enter a valid mobile number.";
 
@@ -68,22 +58,18 @@ export default function BloodDonor() {
 
   const handleSubmit = (ev) => {
     ev.preventDefault();
-
-    // Spam trap: real visitors never see the hidden "website" field, bots fill it
     if (form.website) return;
 
     const found = validate();
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 
-    // TODO: send { ...form, group } to the backend here
     setSent(true);
     setForm(emptyForm);
   };
 
   return (
     <>
-      {/* ===== Hero ===== */}
       <header className="page-hero">
         <div className="page-hero-inner">
           <span className="eyebrow">Get Involved / Be a Blood Donor</span>
@@ -95,10 +81,8 @@ export default function BloodDonor() {
         </div>
       </header>
 
-      {/* ===== Eligibility + compatibility ===== */}
       <section className="block">
         <div className="block-wrap donor-grid">
-          {/* Left: eligibility self-check */}
           <div>
             <span className="eyebrow">Step 1</span>
             <h2 className="block-title">Can you donate?</h2>
@@ -121,7 +105,6 @@ export default function BloodDonor() {
               })}
             </div>
 
-            {/* Result */}
             <p className={`eligible-msg ${eligible ? "yes" : ""}`}>
               {eligible
                 ? "You look eligible to donate. Please register below."
@@ -129,7 +112,6 @@ export default function BloodDonor() {
             </p>
           </div>
 
-          {/* Right: blood group picker + who you can help */}
           <div>
             <span className="eyebrow">Step 2</span>
             <h2 className="block-title">Your blood group.</h2>
@@ -151,7 +133,6 @@ export default function BloodDonor() {
               ))}
             </div>
 
-            {/* Compatibility result */}
             <div className="compat">
               {group ? (
                 <>
@@ -169,7 +150,6 @@ export default function BloodDonor() {
         </div>
       </section>
 
-      {/* ===== Registration form ===== */}
       <section className="form-dark" id="register">
         <div className="block-wrap form-grid">
           <div>
@@ -228,13 +208,11 @@ export default function BloodDonor() {
               />
             </div>
 
-            {/* Blood group chosen above (shown here so the donor can double-check) */}
             <p className="form-group-line">
               Blood group: <strong>{group || "not chosen yet"}</strong>
             </p>
             {errors.group && <span className="field-error">{errors.group}</span>}
 
-            {/* Spam trap: hidden from people, bots fill it in */}
             <div className="hp-field" aria-hidden="true">
               <label htmlFor="website">Website</label>
               <input
@@ -261,7 +239,6 @@ export default function BloodDonor() {
               Register as a donor <FaArrowRight />
             </button>
 
-            {/* Success message */}
             {sent && (
               <p className="form-success">
                 <FaCheck /> Thank you! We have received your details and will contact you soon.
@@ -271,7 +248,6 @@ export default function BloodDonor() {
         </div>
       </section>
 
-      {/* ===== Other ways to get involved ===== */}
       <section className="block related-block">
         <div className="block-wrap">
           <span className="eyebrow">More ways to help</span>

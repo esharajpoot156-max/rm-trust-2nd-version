@@ -1,12 +1,8 @@
 // src/pages/health/BloodDisorders.jsx
-// Blood Disorders page: centred hero, directory of conditions, "need help" panels.
-
 import { Link } from "react-router-dom";
 import { FaArrowRight, FaPhone, FaLocationDot } from "react-icons/fa6";
 import { contactInfo } from "../../data/navData";
 
-// Conditions directory. "to" = the page it links to (null = no page yet).
-// TODO: confirm with the client which blood disorders the trust treats.
 const disorders = [
   {
     name: "Thalassemia",
@@ -38,7 +34,6 @@ const disorders = [
 export default function BloodDisorders() {
   return (
     <>
-      {/* ===== Centred hero ===== */}
       <header className="center-hero">
         <span className="eyebrow">Health Services / Blood Disorders</span>
         <h1 className="display">One promise for every blood disorder.</h1>
@@ -48,14 +43,12 @@ export default function BloodDisorders() {
         </p>
       </header>
 
-      {/* ===== Directory of conditions ===== */}
       <section className="block">
         <div className="block-wrap">
           <span className="eyebrow">Conditions we treat</span>
 
           <div className="directory">
             {disorders.map((d, i) => {
-              // Same content for linked and non-linked rows
               const content = (
                 <>
                   <span className="dir-num">0{i + 1}</span>
@@ -79,7 +72,6 @@ export default function BloodDisorders() {
         </div>
       </section>
 
-      {/* ===== Need help? Two panels ===== */}
       <section className="block help-block">
         <div className="block-wrap help-grid">
           <div className="help-panel help-gold">
@@ -105,7 +97,6 @@ export default function BloodDisorders() {
         </div>
       </section>
 
-      {/* ===== Donate band ===== */}
       <section className="cta-band">
         <div className="cta-inner">
           <h2>Help us treat more patients.</h2>

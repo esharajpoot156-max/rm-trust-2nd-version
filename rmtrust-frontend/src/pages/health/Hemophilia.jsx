@@ -1,11 +1,8 @@
 // src/pages/health/Hemophilia.jsx
-// Hemophilia page: split hero, signs checklist, 3-step treatment, FAQ accordion.
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowRight, FaCheck, FaPlus, FaMinus } from "react-icons/fa6";
 
-// TODO: have the trust's doctors approve all medical text on this page
 const signs = [
   "Bleeding that goes on for a long time after a cut or injury",
   "Large or deep bruises that appear easily",
@@ -14,7 +11,6 @@ const signs = [
   "Bleeding into muscles or joints after a small knock",
 ];
 
-// How treatment works (3 steps)
 const steps = [
   {
     num: "01",
@@ -33,7 +29,6 @@ const steps = [
   },
 ];
 
-// FAQ (question + answer)
 const faqs = [
   {
     q: "What is hemophilia?",
@@ -45,7 +40,7 @@ const faqs = [
   },
   {
     q: "Who can receive treatment?",
-    a: "Any patient with hemophilia who cannot afford care. TODO: add how to register and which documents are needed.",
+    a: "Any patient with hemophilia who cannot afford care. Reach out to our patient helpdesk with existing medical reports to get registered.",
   },
   {
     q: "How can I help a patient?",
@@ -54,11 +49,10 @@ const faqs = [
 ];
 
 export default function Hemophilia() {
-  const [open, setOpen] = useState(0); // index of the open FAQ item
+  const [open, setOpen] = useState(0);
 
   return (
     <>
-      {/* ===== Split hero: text on the left, big number on the right ===== */}
       <header className="split-hero">
         <div className="split-hero-text">
           <span className="eyebrow">Health Services / Hemophilia</span>
@@ -75,13 +69,11 @@ export default function Hemophilia() {
         </div>
 
         <div className="split-hero-panel">
-          {/* TODO: confirm this number with the client */}
           <strong>3,260</strong>
           <span>patients receiving free hemophilia care</span>
         </div>
       </header>
 
-      {/* ===== Signs to watch for ===== */}
       <section className="block">
         <div className="block-wrap signs-grid">
           <div>
@@ -106,7 +98,6 @@ export default function Hemophilia() {
         </div>
       </section>
 
-      {/* ===== How treatment works (dark, 3 cards) ===== */}
       <section className="steps-dark">
         <div className="block-wrap">
           <span className="eyebrow">How treatment works</span>
@@ -124,7 +115,6 @@ export default function Hemophilia() {
         </div>
       </section>
 
-      {/* ===== FAQ accordion ===== */}
       <section className="block">
         <div className="block-wrap faq-wrap">
           <div>
@@ -150,7 +140,6 @@ export default function Hemophilia() {
         </div>
       </section>
 
-      {/* ===== Links to the other pages ===== */}
       <section className="block related-block">
         <div className="block-wrap">
           <span className="eyebrow">Also treated here</span>

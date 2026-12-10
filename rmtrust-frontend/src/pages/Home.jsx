@@ -16,13 +16,9 @@ import ContactSection from "../components/ContactSection";
 export default function Home() {
   return (
     <>
-      {/* 1. Banner slider */}
       <HeroCarousel />
-
-      {/* 2. Your Zakat gives them breath (bank card) */}
       <ZakatSection />
 
-      {/* 3. Our Specialized Programs (expanding cards) */}
       <ProgramsSection />
       <div className="home-more">
         <Link to="/programs" className="btn btn-dark">
@@ -30,16 +26,9 @@ export default function Home() {
         </Link>
       </div>
 
-      {/* 4. The Measurable Impact of Your Trust (animated counters) */}
       <ImpactSection />
-
-      {/* 5. Surgical Tower (video) */}
       <TowerSection />
-
-      {/* 6. Our Donors (scrolling logos) */}
       <DonorsSection />
-
-      {/* 7. Get in Touch (contact cards + WhatsApp) */}
       <ContactSection />
     </>
   );

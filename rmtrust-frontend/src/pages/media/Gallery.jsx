@@ -1,6 +1,4 @@
 // src/pages/media/Gallery.jsx
-// Gallery page: hero, category chips, masonry photo wall, and a full-screen viewer (lightbox).
-
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -11,48 +9,43 @@ import {
   FaPlay,
 } from "react-icons/fa6";
 
-// Category chips ("All" shows everything)
 const categories = ["All", "Patients and care", "Surgical Tower", "Food and water", "Relief and camps", "Events"];
 
-// Photos. "file" = file name inside public/img/gallery/, "shape" = tile proportions
-// (tall, wide or square) so the wall looks varied.
-// TODO: replace with the trust's real photos and captions.
 const photos = [
-  { file: "care-1.jpg",    caption: "A child receiving a free transfusion",       category: "Patients and care", shape: "tall" },
-  { file: "tower-1.jpg",   caption: "The Surgical Tower, rising",                 category: "Surgical Tower",    shape: "wide" },
-  { file: "food-1.jpg",    caption: "Meals served at the dastarkhwan",            category: "Food and water",    shape: "square" },
-  { file: "camp-1.jpg",    caption: "A free medical camp",                        category: "Relief and camps",  shape: "wide" },
-  { file: "care-2.jpg",    caption: "Doctors with a young patient",               category: "Patients and care", shape: "square" },
-  { file: "event-1.jpg",   caption: "Blood donation drive",                       category: "Events",            shape: "tall" },
-  { file: "tower-2.jpg",   caption: "Construction progress on site",              category: "Surgical Tower",    shape: "square" },
-  { file: "water-1.jpg",   caption: "A new water point for families",             category: "Food and water",    shape: "tall" },
-  { file: "relief-1.jpg",  caption: "Relief packs ready to go",                   category: "Relief and camps",  shape: "square" },
-  { file: "care-3.jpg",    caption: "The thalassemia ward",                       category: "Patients and care", shape: "wide" },
-  { file: "event-2.jpg",   caption: "Volunteers at a trust event",                category: "Events",            shape: "square" },
-  { file: "relief-2.jpg",  caption: "Flood relief distribution",                  category: "Relief and camps",  shape: "tall" },
+  { file: "care-1.jpg", caption: "A child receiving a free transfusion", category: "Patients and care", shape: "tall" },
+  { file: "tower-1.jpg", caption: "The Surgical Tower, rising", category: "Surgical Tower", shape: "wide" },
+  { file: "food-1.jpg", caption: "Meals served at the dastarkhwan", category: "Food and water", shape: "square" },
+  { file: "camp-1.jpg", caption: "A free medical camp", category: "Relief and camps", shape: "wide" },
+  { file: "care-2.jpg", caption: "Doctors with a young patient", category: "Patients and care", shape: "square" },
+  { file: "event-1.jpg", caption: "Blood donation drive", category: "Events", shape: "tall" },
+  { file: "tower-2.jpg", caption: "Construction progress on site", category: "Surgical Tower", shape: "square" },
+  { file: "water-1.jpg", caption: "A new water point for families", category: "Food and water", shape: "tall" },
+  { file: "relief-1.jpg", caption: "Relief packs ready to go", category: "Relief and camps", shape: "square" },
+  { file: "care-3.jpg", caption: "The thalassemia ward", category: "Patients and care", shape: "wide" },
+  { file: "event-2.jpg", caption: "Volunteers at a trust event", category: "Events", shape: "square" },
+  { file: "relief-2.jpg", caption: "Flood relief distribution", category: "Relief and camps", shape: "tall" },
 ];
 
-export default function Gallery() {
-  const [filter, setFilter] = useState("All");   // selected category chip
-  const [openIndex, setOpenIndex] = useState(null); // index (in the visible list) of the open photo
-  const closeRef = useRef(null);                  // close button, focused when the viewer opens
+const tileBg = (file) =>
+  `url(/img/gallery/${file}), radial-gradient(circle at 25% 20%, rgba(244, 180, 26, 0.16), transparent 60%), linear-gradient(135deg, #0a6836 0%, #04361c 100%)`;
 
-  // Photos of the selected category
+export default function Gallery() {
+  const [filter, setFilter] = useState("All");
+  const [openIndex, setOpenIndex] = useState(null);
+  const closeRef = useRef(null);
+
   const visible =
     filter === "All" ? photos : photos.filter((p) => p.category === filter);
 
-  // Viewer controls (wrap around at both ends)
   const close = () => setOpenIndex(null);
   const next = () => setOpenIndex((i) => (i + 1) % visible.length);
   const prev = () => setOpenIndex((i) => (i - 1 + visible.length) % visible.length);
 
-  // Change category: also closes the viewer
   const chooseCategory = (c) => {
     setFilter(c);
     setOpenIndex(null);
   };
 
-  // While the viewer is open: keyboard control, no page scrolling, focus on the close button
   useEffect(() => {
     if (openIndex === null) return;
 
@@ -66,7 +59,6 @@ export default function Gallery() {
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
 
-    // Cleanup when the viewer closes or the page changes
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
@@ -78,7 +70,6 @@ export default function Gallery() {
 
   return (
     <>
-      {/* ===== Hero ===== */}
       <header className="page-hero">
         <div className="page-hero-inner">
           <span className="eyebrow">Media / Gallery</span>
@@ -90,10 +81,8 @@ export default function Gallery() {
         </div>
       </header>
 
-      {/* ===== Chips + photo wall ===== */}
       <section className="block">
         <div className="block-wrap">
-          {/* Category chips */}
           <div className="dept-filters" role="tablist" aria-label="Photo categories">
             {categories.map((c) => (
               <button
@@ -112,13 +101,12 @@ export default function Gallery() {
             Showing <strong>{visible.length}</strong> photo{visible.length === 1 ? "" : "s"}
           </p>
 
-          {/* Masonry wall (key replays the fade-in whenever the category changes) */}
           <div className="photo-wall" key={filter}>
             {visible.map((p, i) => (
               <button
                 key={p.file}
                 className={`photo-tile ${p.shape}`}
-                style={{ backgroundImage: `url(/img/gallery/${p.file})` }}
+                style={{ backgroundImage: tileBg(p.file) }}
                 onClick={() => setOpenIndex(i)}
                 aria-label={`Open photo: ${p.caption}`}
               >
@@ -129,7 +117,6 @@ export default function Gallery() {
         </div>
       </section>
 
-      {/* ===== Link to the videos ===== */}
       <section className="cta-band">
         <div className="cta-inner">
           <h2>Prefer to watch? See our videos.</h2>
@@ -144,14 +131,13 @@ export default function Gallery() {
         </div>
       </section>
 
-      {/* ===== Full-screen viewer ===== */}
       {current && (
         <div
           className="lightbox"
           role="dialog"
           aria-modal="true"
           aria-label="Photo viewer"
-          onClick={close}   /* click on the dark background closes it */
+          onClick={close}
         >
           <button ref={closeRef} className="lb-close" onClick={close} aria-label="Close viewer">
             <FaXmark />
@@ -165,11 +151,10 @@ export default function Gallery() {
             <FaChevronLeft />
           </button>
 
-          {/* Photo + caption (clicks here must not close the viewer) */}
           <figure className="lb-figure" onClick={(e) => e.stopPropagation()}>
             <div
               className="lb-image"
-              style={{ backgroundImage: `url(/img/gallery/${current.file})` }}
+              style={{ backgroundImage: tileBg(current.file) }}
               role="img"
               aria-label={current.caption}
             />

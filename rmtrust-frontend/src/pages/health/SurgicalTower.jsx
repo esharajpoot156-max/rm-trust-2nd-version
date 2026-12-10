@@ -1,12 +1,8 @@
 // src/pages/health/SurgicalTower.jsx
-// Surgical Tower page: hero, video player, interactive "tower" of facilities, donate band.
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { FaArrowRight, FaClock, FaHandHoldingHeart } from "react-icons/fa6";
+import { FaArrowRight, FaClock, FaHandHoldingHeart, FaPlay } from "react-icons/fa6";
 
-// Facilities planned in the new building (names from the requirements doc).
-// TODO: replace the descriptions with the trust's real text.
 const facilities = [
   {
     name: "Gynae OT",
@@ -35,11 +31,11 @@ const facilities = [
 ];
 
 export default function SurgicalTower() {
-  const [active, setActive] = useState(0); // index of the selected facility
+  const [active, setActive] = useState(0);
+  const [videoFailed, setVideoFailed] = useState(false);
 
   return (
     <>
-      {/* ===== Hero ===== */}
       <header className="tower-hero">
         <div className="tower-hero-inner">
           <span className="eyebrow">Health Services / Surgical Tower</span>
@@ -49,7 +45,6 @@ export default function SurgicalTower() {
             receive surgery and specialised care, free of cost.
           </p>
 
-          {/* Badges */}
           <div className="tower-badges">
             <span>
               <FaHandHoldingHeart /> Free treatment
@@ -67,36 +62,39 @@ export default function SurgicalTower() {
         </div>
       </header>
 
-      {/* ===== Video (about 34 seconds) ===== */}
       <section className="block">
         <div className="block-wrap">
           <span className="eyebrow">Watch it rise</span>
           <h2 className="block-title">See the tower take shape.</h2>
 
           <div className="video-frame">
-            {/* Browser player: play, progress, volume and full screen controls */}
-            <video
-              controls
-              preload="metadata"
-              poster="/img/tower-poster.jpg"
-            >
-              <source src="/video/surgical-tower.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
+            {videoFailed ? (
+              <div className="cinema-missing">
+                <FaPlay />
+                <p>This video is not available yet.</p>
+              </div>
+            ) : (
+              <video
+                controls
+                preload="metadata"
+                poster="/assets/aistudio/banner3_d2d5a7a0.jpg"
+                onError={() => setVideoFailed(true)}
+              >
+                <source src="/video/surgical-tower.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            )}
           </div>
         </div>
       </section>
 
-      {/* ===== Interactive tower ===== */}
       <section className="tower-dark">
         <div className="block-wrap">
           <span className="eyebrow">What the tower will hold</span>
           <h2 className="block-title">Six facilities. One roof.</h2>
 
           <div className="tower-grid">
-            {/* Left: the tower (click a block to read about it) */}
             <div className="tower-stack" role="tablist" aria-label="Tower facilities">
-              {/* Dashed top block: the building is still being built */}
               <div className="tower-top">Still rising…</div>
 
               {facilities.map((f, i) => (
@@ -112,7 +110,6 @@ export default function SurgicalTower() {
               ))}
             </div>
 
-            {/* Right: details of the selected facility */}
             <div className="tower-detail" key={active}>
               <span className="tower-detail-num">0{active + 1}</span>
               <h3>{facilities[active].name}</h3>
@@ -122,7 +119,6 @@ export default function SurgicalTower() {
         </div>
       </section>
 
-      {/* ===== Donate band ===== */}
       <section className="cta-band">
         <div className="cta-inner">
           <h2>Help us build the next floor.</h2>

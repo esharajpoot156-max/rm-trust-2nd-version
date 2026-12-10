@@ -1,6 +1,4 @@
 // src/pages/welfare/FoodProject.jsx
-// Food Project page: hero, scrolling ticker, big number, meal journey, meal calculator.
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -11,13 +9,9 @@ import {
   FaHandHoldingHeart,
 } from "react-icons/fa6";
 
-// TODO: confirm the real cost of one meal with the client
-const MEAL_COST = 100; // Rs per meal
-
-// Preset meal counts shown as quick buttons
+const MEAL_COST = 100;
 const presets = [10, 50, 100, 500];
 
-// How a meal reaches a plate (4 steps). TODO: replace with the real process.
 const journey = [
   {
     icon: <FaBasketShopping />,
@@ -42,13 +36,11 @@ const journey = [
 ];
 
 export default function FoodProject() {
-  const [meals, setMeals] = useState(100); // meals chosen on the calculator
-
-  const total = meals * MEAL_COST; // total donation in Rs
+  const [meals, setMeals] = useState(100);
+  const total = meals * MEAL_COST;
 
   return (
     <>
-      {/* ===== Hero ===== */}
       <header className="page-hero">
         <div className="page-hero-inner">
           <span className="eyebrow">Welfare Services / Food Project</span>
@@ -65,7 +57,6 @@ export default function FoodProject() {
         </div>
       </header>
 
-      {/* ===== Scrolling ticker (the text repeats twice for a seamless loop) ===== */}
       <div className="ticker" aria-hidden="true">
         <div className="ticker-track">
           {[0, 1].map((n) => (
@@ -77,11 +68,9 @@ export default function FoodProject() {
         </div>
       </div>
 
-      {/* ===== One huge number ===== */}
       <section className="block">
         <div className="block-wrap big-number-grid">
           <div>
-            {/* TODO: confirm this number with the client */}
             <strong className="big-number">285,600</strong>
             <span className="big-number-label">meals served so far</span>
           </div>
@@ -96,7 +85,6 @@ export default function FoodProject() {
         </div>
       </section>
 
-      {/* ===== How a meal reaches a plate ===== */}
       <section className="journey-dark">
         <div className="block-wrap">
           <span className="eyebrow">Behind every plate</span>
@@ -115,14 +103,12 @@ export default function FoodProject() {
         </div>
       </section>
 
-      {/* ===== Meal calculator ===== */}
       <section className="block">
         <div className="block-wrap calc">
           <div className="calc-left">
             <span className="eyebrow">Meal calculator</span>
             <h2 className="block-title">What will your gift serve?</h2>
 
-            {/* Slider */}
             <label className="calc-label" htmlFor="meals">
               Number of meals
             </label>
@@ -137,7 +123,6 @@ export default function FoodProject() {
               onChange={(e) => setMeals(Number(e.target.value))}
             />
 
-            {/* Preset buttons */}
             <div className="calc-presets">
               {presets.map((p) => (
                 <button
@@ -151,7 +136,6 @@ export default function FoodProject() {
             </div>
           </div>
 
-          {/* Result card */}
           <div className="calc-result">
             <span className="calc-small">Your donation</span>
             <strong>Rs {total.toLocaleString("en-US")}</strong>
@@ -165,7 +149,6 @@ export default function FoodProject() {
         </div>
       </section>
 
-      {/* ===== Other welfare projects ===== */}
       <section className="block related-block">
         <div className="block-wrap">
           <span className="eyebrow">More welfare projects</span>

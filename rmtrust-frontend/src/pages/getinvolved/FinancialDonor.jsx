@@ -1,13 +1,9 @@
 // src/pages/getinvolved/FinancialDonor.jsx
-// Be a Financial Donor page: hero, donation builder (type + amount + impact),
-// and a 3-step guide to finish the bank transfer.
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowRight, FaEnvelope } from "react-icons/fa6";
 import { contactInfo } from "../../data/navData";
 
-// Types of gift. TODO: have the trust confirm the wording of each type.
 const types = [
   {
     id: "zakat",
@@ -31,21 +27,16 @@ const types = [
   },
 ];
 
-// Quick amounts (Rs)
 const presets = [1000, 5000, 10000, 25000];
 
-// What an amount could provide. "per" = Rs needed for ONE of the item.
-// TODO: replace with the trust's real costs.
 const impact = [
   { label: "free meals", per: 100 },
   { label: "blood tests", per: 500 },
   { label: "relief packs", per: 5000 },
 ];
 
-// Minimum gift (Rs) for the custom amount field
 const MIN_AMOUNT = 100;
 
-// How to finish the gift
 const steps = [
   { num: "01", title: "Decide", text: "Choose your type of gift and your amount above." },
   { num: "02", title: "Transfer", text: "Send it to any trust account listed on the Bank Details page." },
@@ -53,19 +44,17 @@ const steps = [
 ];
 
 export default function FinancialDonor() {
-  const [type, setType] = useState("zakat");     // id of the selected gift type
-  const [amount, setAmount] = useState(5000);    // chosen amount (Rs)
-  const [custom, setCustom] = useState("");      // text typed in the custom field
+  const [type, setType] = useState("zakat");
+  const [amount, setAmount] = useState(5000);
+  const [custom, setCustom] = useState("");
 
   const selectedType = types.find((t) => t.id === type);
 
-  // Choose a preset: also clears the custom field
   const choosePreset = (value) => {
     setAmount(value);
     setCustom("");
   };
 
-  // Typing a custom amount: keep digits only
   const handleCustom = (e) => {
     const digits = e.target.value.replace(/\D/g, "");
     setCustom(digits);
@@ -76,7 +65,6 @@ export default function FinancialDonor() {
 
   return (
     <>
-      {/* ===== Hero ===== */}
       <header className="page-hero">
         <div className="page-hero-inner">
           <span className="eyebrow">Get Involved / Be a Financial Donor</span>
@@ -88,15 +76,12 @@ export default function FinancialDonor() {
         </div>
       </header>
 
-      {/* ===== Donation builder ===== */}
       <section className="block">
         <div className="block-wrap give-grid">
-          {/* Left: choices */}
           <div>
             <span className="eyebrow">Build your gift</span>
             <h2 className="block-title">How would you like to give?</h2>
 
-            {/* Gift type */}
             <div className="type-list" role="radiogroup" aria-label="Type of gift">
               {types.map((t) => (
                 <button
@@ -112,7 +97,6 @@ export default function FinancialDonor() {
             </div>
             <p className="type-note">{selectedType.text}</p>
 
-            {/* Amount */}
             <p className="give-label">Choose an amount</p>
             <div className="give-presets">
               {presets.map((p) => (
@@ -147,7 +131,6 @@ export default function FinancialDonor() {
             )}
           </div>
 
-          {/* Right: summary + impact (stays in view while scrolling) */}
           <aside className="give-summary">
             <span className="give-small">Your gift</span>
             <strong className="give-amount">
@@ -158,7 +141,6 @@ export default function FinancialDonor() {
               {type === "monthly" ? " · every month" : ""}
             </span>
 
-            {/* What this could provide */}
             <ul className="give-impact">
               {impact.map((i) => {
                 const count = validAmount ? Math.floor(amount / i.per) : 0;
@@ -172,7 +154,6 @@ export default function FinancialDonor() {
             </ul>
             <p className="give-hint">Examples of what this amount could provide.</p>
 
-            {/* Disabled-looking until the amount is valid */}
             <Link
               to="/bank-details"
               className={`btn btn-dark ${validAmount ? "" : "disabled"}`}
@@ -185,7 +166,6 @@ export default function FinancialDonor() {
         </div>
       </section>
 
-      {/* ===== How to finish the gift ===== */}
       <section className="flow-dark">
         <div className="block-wrap">
           <span className="eyebrow">How it works</span>
@@ -213,7 +193,6 @@ export default function FinancialDonor() {
         </div>
       </section>
 
-      {/* ===== Other ways to get involved ===== */}
       <section className="block related-block">
         <div className="block-wrap">
           <span className="eyebrow">More ways to help</span>

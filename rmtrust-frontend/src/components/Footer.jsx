@@ -1,6 +1,7 @@
 // src/components/Footer.jsx
 // Footer shown on every page: logo + mission, link columns, contact info, copyright.
 
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   FaFacebookF,
@@ -51,18 +52,34 @@ const footerColumns = [
       { label: "Be a Volunteer", path: "/get-involved/volunteer" },
       { label: "About Us", path: "/about/introduction" },
       { label: "Contact Us", path: "/contact" },
-       { label: "Our Programs", path: "/programs" },
+      { label: "Our Programs", path: "/programs" },
     ],
   },
 ];
 
 export default function Footer() {
+  const [logoError, setLogoError] = useState(false);
+
   return (
     <footer className="footer">
       <div className="footer-inner">
         {/* Column 1: logo, mission line, social icons */}
         <div className="footer-about">
-          <img src="/img/logo.png" alt="Riaz Mansoor Trust" className="footer-logo" />
+          {logoError ? (
+            <div className="footer-brand-lockup">
+              <span className="brand-mark">RM</span>
+              <span className="brand-name">
+                Riaz Mansoor <span>Trust</span>
+              </span>
+            </div>
+          ) : (
+            <img
+              src="/img/logo.png"
+              alt="Riaz Mansoor Trust"
+              className="footer-logo"
+              onError={() => setLogoError(true)}
+            />
+          )}
           <p>Free treatment, relief and dignity for those who need it most.</p>
 
           <div className="footer-social">

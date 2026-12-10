@@ -1,6 +1,4 @@
 // src/pages/welfare/WaterProject.jsx
-// Water Project page: wave hero, three principles, "ways to give water" picker, where it goes.
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -14,39 +12,36 @@ import {
   FaBowlFood,
 } from "react-icons/fa6";
 
-// Three principles shown as big words
 const principles = [
   { word: "Clean", text: "Filtered, safe water that protects patients from waterborne illness." },
   { word: "Free", text: "No one pays for a glass of water at any trust facility." },
   { word: "Close", text: "Water points placed where people actually wait, stay and gather." },
 ];
 
-// Ways to give. TODO: replace the names and costs with the trust's real water projects.
 const options = [
   {
     id: "cooler",
     icon: <FaGlassWater />,
     name: "A water cooler",
     text: "Cool, filtered drinking water for a ward or waiting area.",
-    cost: 25000, // TODO real cost (Rs)
+    cost: 25000,
   },
   {
     id: "filter",
     icon: <FaFilter />,
     name: "A filtration plant",
     text: "A filtration unit that serves a whole facility, day after day.",
-    cost: 150000, // TODO real cost (Rs)
+    cost: 150000,
   },
   {
     id: "pump",
     icon: <FaFaucetDrip />,
     name: "A community water point",
     text: "A hand pump or tap for families in a community without safe water.",
-    cost: 60000, // TODO real cost (Rs)
+    cost: 60000,
   },
 ];
 
-// Where the water goes. TODO: replace with the real places.
 const places = [
   { icon: <FaHospital />, title: "Wards and waiting areas", text: "Patients and families drink safe water while they wait for treatment." },
   { icon: <FaBowlFood />, title: "The kitchen", text: "Every meal at the dastarkhwan is cooked with clean water." },
@@ -54,13 +49,11 @@ const places = [
 ];
 
 export default function WaterProject() {
-  const [selected, setSelected] = useState(0); // index of the chosen option
-
+  const [selected, setSelected] = useState(0);
   const choice = options[selected];
 
   return (
     <>
-      {/* ===== Hero with a wave edge ===== */}
       <header className="water-hero">
         <div className="water-hero-inner">
           <span className="eyebrow">Welfare Services / Water Project</span>
@@ -76,13 +69,11 @@ export default function WaterProject() {
           </div>
         </div>
 
-        {/* Wave shape (the fill matches the page background below it) */}
         <svg className="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0,40 C240,100 480,0 720,40 C960,80 1200,10 1440,50 L1440,90 L0,90 Z" />
         </svg>
       </header>
 
-      {/* ===== Three principles ===== */}
       <section className="block principle-block">
         <div className="block-wrap principle-grid">
           {principles.map((p) => (
@@ -94,7 +85,6 @@ export default function WaterProject() {
         </div>
       </section>
 
-      {/* ===== Ways to give water (picker) ===== */}
       <section className="pick-dark">
         <div className="block-wrap">
           <span className="eyebrow">Ways to give</span>
@@ -120,7 +110,6 @@ export default function WaterProject() {
             ))}
           </div>
 
-          {/* Summary bar */}
           <div className="pick-summary">
             <p>
               You are giving <b>{choice.name.toLowerCase()}</b> for{" "}
@@ -133,7 +122,6 @@ export default function WaterProject() {
         </div>
       </section>
 
-      {/* ===== Where the water goes ===== */}
       <section className="block">
         <div className="block-wrap">
           <span className="eyebrow">Where the water goes</span>
@@ -151,7 +139,6 @@ export default function WaterProject() {
         </div>
       </section>
 
-      {/* ===== Other welfare projects ===== */}
       <section className="block related-block">
         <div className="block-wrap">
           <span className="eyebrow">More welfare projects</span>

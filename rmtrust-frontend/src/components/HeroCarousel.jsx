@@ -42,8 +42,12 @@ export default function HeroCarousel() {
       onTouchEnd={handleTouchEnd}
     >
       {/* ===== Slide 1: red banner (25 lakh patients) ===== */}
-      <div className={`slide ${current === 0 ? "active" : ""}`}>
-        <img className="slide-bg" src="/img/banner1.jpg" alt="Free treatment for Thalassemia patients" />
+      <div className={`slide slide-red ${current === 0 ? "active" : ""}`}>
+        <img
+          className="slide-bg"
+          src="/img/banner1.jpg"
+          alt="Free treatment for Thalassemia patients"
+        />
         <div className="slide-content slide-1">
           {/* Line 1: huge "25" + "لاکھ" side by side */}
           <h2 className="anim big-line" dir="rtl">
@@ -58,8 +62,12 @@ export default function HeroCarousel() {
       </div>
 
       {/* ===== Slide 2: yellow banner (Thalassemia Care Centre) ===== */}
-      <div className={`slide ${current === 1 ? "active" : ""}`}>
-        <img className="slide-bg" src="/img/banner2.jpg" alt="Pakistan's largest Thalassemia Care Centre" />
+      <div className={`slide slide-yellow ${current === 1 ? "active" : ""}`}>
+        <img
+          className="slide-bg"
+          src="/img/banner2.jpg"
+          alt="Pakistan's largest Thalassemia Care Centre"
+        />
         <div className="slide-content slide-2">
           <small className="anim">PAKISTAN'S LARGEST</small>
           <h2 className="anim">Thalassemia <span>Care Centre</span></h2>
@@ -76,7 +84,11 @@ export default function HeroCarousel() {
 
       {/* ===== Slide 3: photo banner (Zakat se Zindagi) ===== */}
       <div className={`slide slide-photo ${current === 2 ? "active" : ""}`}>
-        <img className="slide-bg" src="/img/banner3.jpg" alt="Zakat se Zindagi" />
+        <img
+          className="slide-bg"
+          src="/img/banner3.jpg"
+          alt="Zakat se Zindagi"
+        />
         <div className="slide-content slide-3">
           <h2 className="anim">Zakat <em>se</em> Zindagi</h2>
           <p className="anim urdu" dir="rtl">کیونکہ انکی سانس دل سے نہیں، آپ کی زکوۃ سے چلتی ہے</p>

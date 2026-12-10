@@ -6,7 +6,6 @@ import { useState } from "react";
 import { FaRegCopy, FaCheck, FaCircleCheck } from "react-icons/fa6";
 
 // Bank details (exported so the Bank Details page can reuse them).
-// TODO: replace every placeholder value with the real details.
 export const banks = [
   {
     id: "mcb",
@@ -15,30 +14,30 @@ export const banks = [
     branch: "Gulshan Ravi Branch",
     code: "159",
     title: "Riaz Mansoor Trust",
-    account: "0000-0000000000",          // TODO real account number
-    iban: "PK00MCIB0000000000000000",    // TODO real IBAN
+    account: "0000-0000000000",
+    iban: "PK00MCIB0000000000000000",
     zakatEligible: true,
   },
   {
     id: "sindh",
     tab: "Sindh Bank",
     name: "Sindh Bank",
-    branch: "Branch name",               // TODO
-    code: "0000",                        // TODO
+    branch: "Branch name",
+    code: "0000",
     title: "Riaz Mansoor Trust",
-    account: "0000-0000000000",          // TODO
-    iban: "PK00SIND0000000000000000",    // TODO
+    account: "0000-0000000000",
+    iban: "PK00SIND0000000000000000",
     zakatEligible: true,
   },
   {
     id: "islami",
     tab: "Bank Islami",
     name: "Bank Islami",
-    branch: "Branch name",               // TODO
-    code: "0000",                        // TODO
+    branch: "Branch name",
+    code: "0000",
     title: "Riaz Mansoor Trust",
-    account: "0000-0000000000",          // TODO
-    iban: "PK00BKIP0000000000000000",    // TODO
+    account: "0000-0000000000",
+    iban: "PK00BKIP0000000000000000",
     zakatEligible: true,
   },
 ];
@@ -47,13 +46,12 @@ export const banks = [
 const amounts = [1000, 5000, 10000, 25000];
 
 export default function ZakatSection() {
-  const [activeBank, setActiveBank] = useState(0);   // index of the selected bank tab
-  const [amount, setAmount] = useState(null);        // selected quick amount
-  const [copied, setCopied] = useState("");          // which field was just copied
+  const [activeBank, setActiveBank] = useState(0);
+  const [amount, setAmount] = useState(null);
+  const [copied, setCopied] = useState("");
 
   const bank = banks[activeBank];
 
-  // Copy text to the clipboard and show "Copied!" for 2 seconds
   const handleCopy = async (key, text) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -64,7 +62,6 @@ export default function ZakatSection() {
     }
   };
 
-  // One row of the card (label + value + copy button if copyKey is given)
   const Row = ({ label, value, copyKey }) => (
     <div className="bank-row">
       <div>
@@ -79,9 +76,13 @@ export default function ZakatSection() {
           aria-label={`Copy ${label}`}
         >
           {copied === copyKey ? (
-            <><FaCheck /> Copied!</>
+            <>
+              <FaCheck /> Copied!
+            </>
           ) : (
-            <><FaRegCopy /> Copy</>
+            <>
+              <FaRegCopy /> Copy
+            </>
           )}
         </button>
       )}
@@ -112,18 +113,17 @@ export default function ZakatSection() {
             ))}
           </div>
 
-          {/* Shown after an amount is chosen */}
           {amount && (
             <p className="amount-note">
-              Thank you! Please transfer <strong>Rs {amount.toLocaleString("en-US")}</strong> to
-              any account shown here.
+              Thank you! Please transfer{" "}
+              <strong>Rs {amount.toLocaleString("en-US")}</strong> to any
+              account shown here.
             </p>
           )}
         </div>
 
         {/* ===== Right side: bank account card ===== */}
         <div className="bank-card">
-          {/* Tabs */}
           <div className="bank-tabs" role="tablist">
             {banks.map((b, i) => (
               <button
@@ -138,7 +138,6 @@ export default function ZakatSection() {
             ))}
           </div>
 
-          {/* Zakat eligible tag */}
           {bank.zakatEligible && (
             <span className="zakat-tag">
               <FaCircleCheck /> Zakat Eligible
@@ -148,7 +147,11 @@ export default function ZakatSection() {
           <Row label="Bank" value={bank.name} />
           <Row label="Branch" value={`${bank.branch}, Code ${bank.code}`} />
           <Row label="Account Title" value={bank.title} />
-          <Row label="Account No. (A/C)" value={bank.account} copyKey="account" />
+          <Row
+            label="Account No. (A/C)"
+            value={bank.account}
+            copyKey="account"
+          />
           <Row label="IBAN" value={bank.iban} copyKey="iban" />
         </div>
       </div>

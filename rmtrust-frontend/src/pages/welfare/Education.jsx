@@ -1,7 +1,4 @@
 // src/pages/welfare/Education.jsx
-// Education page: hero with "A+" badge, staircase of steps, sponsorship tiers with
-// a monthly / yearly toggle.
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -13,8 +10,6 @@ import {
   FaGraduationCap,
 } from "react-icons/fa6";
 
-// The path a child follows. Each step is taller than the last (staircase).
-// TODO: replace with the trust's real education programme.
 const steps = [
   {
     icon: <FaSchool />,
@@ -38,8 +33,6 @@ const steps = [
   },
 ];
 
-// Sponsorship tiers. "monthly" is the cost per month; yearly = monthly x 12.
-// TODO: replace the names, what is included and the amounts (Rs) with the real ones.
 const tiers = [
   {
     id: "supplies",
@@ -53,7 +46,7 @@ const tiers = [
     name: "School fees",
     monthly: 3000,
     includes: ["Monthly school fees", "Books and stationery", "Uniform and shoes"],
-    featured: true, // highlighted card
+    featured: true,
   },
   {
     id: "full",
@@ -65,15 +58,13 @@ const tiers = [
 ];
 
 export default function Education() {
-  const [period, setPeriod] = useState("monthly"); // "monthly" or "yearly"
+  const [period, setPeriod] = useState("monthly");
 
-  // Price shown on a tier card for the selected period
   const priceFor = (tier) =>
     period === "monthly" ? tier.monthly : tier.monthly * 12;
 
   return (
     <>
-      {/* ===== Hero: text + giant "A+" badge ===== */}
       <header className="edu-hero">
         <div className="edu-hero-inner">
           <div>
@@ -90,14 +81,12 @@ export default function Education() {
             </div>
           </div>
 
-          {/* Giant badge */}
           <div className="grade-badge" aria-hidden="true">
             A<span>+</span>
           </div>
         </div>
       </header>
 
-      {/* ===== Staircase: four steps, each taller than the last ===== */}
       <section className="block">
         <div className="block-wrap">
           <span className="eyebrow">The path</span>
@@ -116,13 +105,11 @@ export default function Education() {
         </div>
       </section>
 
-      {/* ===== Sponsorship tiers ===== */}
       <section className="tier-dark">
         <div className="block-wrap">
           <span className="eyebrow">Sponsor a child</span>
           <h2 className="block-title">Choose how you want to help.</h2>
 
-          {/* Monthly / Yearly toggle */}
           <div className="period-toggle" role="tablist" aria-label="Payment period">
             {["monthly", "yearly"].map((p) => (
               <button
@@ -166,7 +153,6 @@ export default function Education() {
         </div>
       </section>
 
-      {/* ===== Other welfare projects ===== */}
       <section className="block related-block">
         <div className="block-wrap">
           <span className="eyebrow">More welfare projects</span>

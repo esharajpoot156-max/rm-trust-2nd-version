@@ -15,10 +15,8 @@ import {
 } from "react-icons/fa6";
 import { navLinks } from "../data/navData";
 
-// Reuse the About Us dropdown items as the sticky tabs under the page heading
 const aboutLinks = navLinks.find((item) => item.label === "About Us").children;
 
-// TODO: replace the years and text with the trust's real history
 const milestones = [
   {
     year: "20XX",
@@ -42,7 +40,6 @@ const milestones = [
   },
 ];
 
-// TODO: replace with the real certificates and exemptions
 const certificates = [
   {
     icon: <FaCertificate />,
@@ -67,8 +64,6 @@ const certificates = [
 export default function About() {
   const { pathname } = useLocation();
 
-  // Scroll to the section named in the URL, e.g. /about/our-journey -> #our-journey.
-  // The small delay lets Layout finish its own "scroll to top" first.
   useEffect(() => {
     const id = pathname.split("/").pop();
     const timer = setTimeout(() => {
@@ -79,7 +74,6 @@ export default function About() {
 
   return (
     <>
-      {/* ===== Page heading ===== */}
       <header className="page-hero">
         <div className="page-hero-inner">
           <span className="eyebrow">About Us</span>
@@ -91,7 +85,6 @@ export default function About() {
         </div>
       </header>
 
-      {/* ===== Sticky tabs: jump between the four sections ===== */}
       <nav className="about-tabs" aria-label="About sections">
         <div className="about-tabs-inner">
           {aboutLinks.map((link) => (
@@ -106,12 +99,10 @@ export default function About() {
         </div>
       </nav>
 
-      {/* ===== 1. Introduction ===== */}
       <section id="introduction" className="about-section about-intro">
         <div className="wrap">
           <span className="section-num">01 / Introduction</span>
           <div className="intro-grid">
-            {/* TODO: replace with the trust's real introduction */}
             <h2 className="intro-quote">
               No patient should be turned away because they <span>cannot pay.</span>
             </h2>
@@ -135,7 +126,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* ===== 2. Our Journey ===== */}
       <section id="our-journey" className="about-section about-journey">
         <div className="wrap">
           <span className="section-num">02 / Our Journey</span>
@@ -155,14 +145,12 @@ export default function About() {
         </div>
       </section>
 
-      {/* ===== 3. Mission & Vision ===== */}
       <section id="mission-vision" className="about-section about-mv">
         <div className="wrap">
           <span className="section-num">03 / Mission &amp; Vision</span>
           <h2 className="about-title">What we do, and where we are going</h2>
 
           <div className="mv-grid">
-            {/* TODO: replace with the trust's real mission and vision */}
             <div className="mv-panel mv-mission">
               <FaBullseye className="mv-icon" />
               <div>
@@ -188,7 +176,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* ===== 4. Certification and Exemptions ===== */}
       <section id="certification" className="about-section about-cert">
         <div className="wrap">
           <span className="section-num">04 / Certification and Exemptions</span>

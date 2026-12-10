@@ -1,6 +1,4 @@
 // src/pages/sponsorship/Machinery.jsx
-// Machinery page: hero, machine catalogue with funding progress, live dedication plaque.
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -11,8 +9,6 @@ import {
   FaDroplet,
 } from "react-icons/fa6";
 
-// Machines that can be sponsored.
-// TODO: replace the names, target and raised amounts (Rs) with the trust's real equipment.
 const machines = [
   {
     id: "analyzer",
@@ -49,17 +45,14 @@ const machines = [
 ];
 
 export default function Machinery() {
-  const [selected, setSelected] = useState(0);   // index of the machine being sponsored
-  const [dedication, setDedication] = useState(""); // name typed for the plaque
+  const [selected, setSelected] = useState(0);
+  const [dedication, setDedication] = useState("");
 
   const machine = machines[selected];
-
-  // Percentage funded for a machine (0 to 100)
   const percent = (m) => Math.min(100, Math.round((m.raised / m.target) * 100));
 
   return (
     <>
-      {/* ===== Hero ===== */}
       <header className="page-hero">
         <div className="page-hero-inner">
           <span className="eyebrow">Sponsorship / Machinery</span>
@@ -71,7 +64,6 @@ export default function Machinery() {
         </div>
       </header>
 
-      {/* ===== Machine catalogue ===== */}
       <section className="block">
         <div className="block-wrap">
           <span className="eyebrow">Choose a machine</span>
@@ -89,7 +81,6 @@ export default function Machinery() {
                 <h3>{m.name}</h3>
                 <p>{m.text}</p>
 
-                {/* Funding progress bar */}
                 <div className="machine-bar" aria-hidden="true">
                   <span style={{ width: `${percent(m)}%` }} />
                 </div>
@@ -103,10 +94,8 @@ export default function Machinery() {
         </div>
       </section>
 
-      {/* ===== Dedication plaque (live preview) ===== */}
       <section className="plaque-dark">
         <div className="block-wrap plaque-grid">
-          {/* Left: the form */}
           <div>
             <span className="eyebrow">Your name, on the machine</span>
             <h2 className="block-title">Dedicate your gift.</h2>
@@ -135,7 +124,6 @@ export default function Machinery() {
             </div>
           </div>
 
-          {/* Right: the plaque preview */}
           <div className="plaque" aria-label="Plaque preview">
             <span className="plaque-small">Donated in the name of</span>
             <strong className="plaque-name">
@@ -148,7 +136,6 @@ export default function Machinery() {
         </div>
       </section>
 
-      {/* ===== Other sponsorship pages ===== */}
       <section className="block related-block">
         <div className="block-wrap">
           <span className="eyebrow">More ways to sponsor</span>
